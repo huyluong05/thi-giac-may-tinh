@@ -1,0 +1,59 @@
+schema_version: 2
+seed: 20261105
+source_stage: data/work/split/stage.json
+output: data/final_standard_v2
+original_sources_read_only: true
+execution_mode: automatic_with_deferred_human_review
+human_review:
+  deferred_by_user: true
+  reason: User has no two independently annotated label sets and requested an appropriate automatic approach.
+  calibration_images: 50
+  independent_relabel_fraction: 0.05
+  minimum_mean_iou: 0.8
+  maximum_unmatched_fraction: 0.1
+  metrics_without_submissions: null
+  never_mark_automatic_labels_reviewed: true
+deployment:
+  description: Asset inventory across the existing mixed indoor/outdoor image sources.
+  camera_device: unknown
+  weather_metadata: unknown
+  condition_coverage_certified: false
+clean:
+  minimum_short_side: 320
+  existing_authorized_laplacian_floor: 20
+  low_sharpness_review_quantile: 0.05
+  brightness_review_range: [30, 225]
+  maximum_repairable_coordinate_overflow: 0.01
+  same_class_duplicate_iou: 0.95
+  negative_low_texture_is_not_blur_failure: true
+split:
+  ratios: [0.8, 0.1, 0.1]
+  preserve_source_families: true
+  source_crops_train_only: true
+  maximum_class_proportion_deviation: 0.05
+balance:
+  target_train_instances: 1500
+  minimum_instances: 200
+  maximum_instance_ratio: 3
+  ideal_instance_ratio: 2
+  maximum_exact_repetitions: 4
+  maximum_offline_variants: 8
+  minimum_augmented_box_area: 0.001
+  minimum_visible_box_fraction: 0.4
+  diverse_selection_for_majority: true
+  allow_undersample_separate_view: true
+  copy_paste: false
+negative_samples:
+  enabled: false
+  reason: No reviewed domain-background images are available; do not invent empty labels.
+  target_fraction: 0.055
+  allowed_fraction: [0.05, 0.1]
+  train_only: true
+  native_patch_size: 320
+  maximum_patches_per_parent: 3
+  source_box_margin_pixels: 16
+  mean_brightness_range: [30, 225]
+  standard_deviation_range: [1, 25]
+  maximum_edge_density: 0.003
+  maximum_residual_component_area: 16
+  status: pending

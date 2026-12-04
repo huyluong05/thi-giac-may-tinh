@@ -1,0 +1,40 @@
+# Asset Inventory & Recognition System (CVFP26BCPPRJC016)
+# Python >= 3.12 required.
+# For NVIDIA GPU acceleration (e.g., CUDA 12.8), install PyTorch CUDA wheels first:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+
+# --- Core Deep Learning & Computer Vision ---
+torch==2.11.0
+torchvision==0.26.0
+ultralytics==8.4.152
+numpy==2.3.5
+opencv-python==5.0.0.93
+Pillow==12.3.0
+PyYAML==6.0.3
+
+# --- Web Backend, API & Persistence ---
+fastapi==0.141.1
+uvicorn==0.53.0
+python-multipart==0.0.32
+pydantic==2.13.5
+aiofiles==25.1.0
+psutil==7.2.2
+python-dotenv==1.2.3
+requests==2.34.2
+
+# --- Analytics, Visualization & Reporting ---
+pandas==3.0.5
+matplotlib==3.11.2
+reportlab==5.0.1
+
+# --- Dataset Acquisition, Filtering & Deduplication ---
+ImageHash==4.3.2
+scipy==1.18.1
+pyarrow==21.0.0
+fiftyone==1.22.0
+roboflow==1.5.0
+
+# --- Testing & Local Editable Package ---
+pytest==8.3.5
+httpx==0.28.1
+-e .

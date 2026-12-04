@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Asset Studio · Kiểm tra nhận diện và kiểm kê tài sản">
+  <title>Asset Studio — Không gian nhận diện tài sản</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Thanh điều hướng">
+      <a href="#overview" class="brand" aria-label="Asset Studio, tổng quan" title="Asset Studio">
+        <span id="brand-icon" class="brand-mark"></span><span class="brand-text">Asset Studio<span>Thị giác máy tính</span></span>
+      </a>
+      <button id="sidebar-close" class="icon-button drawer-close" type="button" aria-label="Đóng thanh điều hướng" hidden></button>
+      <nav id="nav" aria-label="Điều hướng chính"></nav>
+      <div class="sidebar-foot"><span class="local-dot"></span><span class="nav-copy">Không gian cục bộ</span></div>
+    </aside>
+    <button id="scrim" class="scrim" type="button" hidden tabindex="-1" aria-hidden="true"></button>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="nav-toggle" type="button" class="icon-button" aria-label="Thu gọn menu" aria-controls="sidebar" aria-expanded="true"></button>
+          <span class="breadcrumb-root">Không gian làm việc</span><span class="slash" aria-hidden="true">/</span><span id="crumb">Tổng quan</span>
+        </div>
+        <div class="topbar-right">
+          <span id="connection" class="connection" role="status"><span></span> Đang kết nối</span>
+          <span id="model-badge" class="top-model" title="Model hiện hành" hidden></span>
+          <button id="theme-toggle" type="button" class="icon-button" aria-label="Đổi giao diện sáng tối"></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="page"></div>
+      </main>
+      <footer class="footer"><span>Asset Studio</span><span id="footer-version"></span><a href="#guide">Hướng dẫn</a></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-head"><div><h2 id="feedback-title">Gửi phản hồi nhận diện</h2><p id="feedback-image-name"></p></div>
+      <button type="button" class="icon-button" id="feedback-close" aria-label="Đóng phản hồi">×</button>
+    </div>
+    <img id="feedback-preview" class="feedback-preview" alt="" hidden>
+    <form id="feedback-form" class="form-grid">
+      <label>Loại phản hồi<select id="feedback-kind" required>
+        <option value="wrong_class">Nhầm loại đối tượng</option>
+        <option value="false_positive">Phát hiện nhầm</option>
+        <option value="missed_object">Bỏ sót đối tượng</option>
+      </select></label>
+      <label id="feedback-detection-field">Dự đoán<select id="feedback-detection"></select></label>
+      <label id="feedback-expected-field">Lớp đúng<select id="feedback-expected"></select></label>
+      <label>Ghi chú<textarea id="feedback-note" rows="3" maxlength="1500"></textarea></label>
+      <button class="button primary" type="submit" id="feedback-submit">Lưu phản hồi</button>
+      <p id="feedback-message" role="status"></p>
+    </form>
+    <h3>Phản hồi đã lưu <span id="feedback-count" class="pill"></span></h3>
+    <ul id="feedback-list" class="feedback-list"></ul>
+  </dialog>
+  <noscript>Asset Studio cần JavaScript để kết nối API và hiển thị kết quả.</noscript>
+</body>
+</html>

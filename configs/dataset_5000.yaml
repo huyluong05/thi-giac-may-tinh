@@ -1,0 +1,33 @@
+schema_version: 1
+seed: 20261105
+base_native_stage: data/work/standard_v2/native_quality/stage.json
+previous_final: data/final_standard_v2
+storage_root: C:/Users/huylu/Datasets/asset_inventory_5000_v1
+minimum_free_gib: 10
+minimum_real_train_images_per_class: 5000
+minimum_validation_images_per_class: 500
+minimum_test_images_per_class: 500
+quota_unit: distinct_original_source_photographs_containing_the_class
+count_augmentation_toward_quota: false
+count_multiple_crops_of_one_photo_toward_quota: false
+originals_read_only: true
+automatic_semantic_review_is_not_human_review: true
+require_all_ten_classes: true
+target_metric: per_class_AP50_on_independent_test
+target_metric_threshold: 0.98
+train_in_this_dataset_phase: false
+maximum_network_gib: 20
+quality:
+  minimum_image_short_side: 320
+  minimum_native_box_short_side: 24
+  minimum_crop_side: 40
+  minimum_retained_source_box_fraction: 0.4
+  maximum_duplicate_annotation_iou: 0.95
+  maximum_phash_distance: 4
+  require_manual_review_for_ambiguous_category_mappings: true
+sources:
+  objects365_metadata_repo: jxu124/objects365
+  objects365_metadata_revision: b9ce8d3596a3642fb909226750017d75dbc669a5
+  objects365_image_repo: surenreddy/object365
+  objects365_image_revision: cc1173015d298095d8c7d8f60d9fd284ed706ea2
+  openimages_cache: C:/Users/huylu/fiftyone/open-images-v7/train

@@ -1,0 +1,14 @@
+schema_version: 1
+nc: 10
+names:
+  0: chair
+  1: table
+  2: computer
+  3: monitor
+  4: keyboard
+  5: mouse
+  6: printer
+  7: fan
+  8: projector
+  9: cabinet
+mapping_policy: fixed_do_not_reorder

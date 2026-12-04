@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asset-inventory"
+version = "0.3.0"
+description = "Asset detection, inventory, and an interface-independent HTTP API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "torch==2.11.0", "torchvision==0.26.0", "ultralytics==8.4.152",
+  "numpy==2.3.5", "opencv-python==5.0.0.93", "Pillow==12.3.0", "PyYAML==6.0.3",
+  "fastapi==0.141.1", "uvicorn==0.53.0", "python-multipart==0.0.32", "pydantic==2.13.5",
+  "psutil==7.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["httpx==0.28.1", "pytest==8.3.5"]
+data = ["fiftyone==1.22.0", "roboflow==1.5.0", "scipy==1.18.1", "ImageHash==4.3.2", "pyarrow==21.0.0"]
+
+[project.scripts]
+asset-inventory = "asset_inventory.cli:main"
+asset-inventory-api = "asset_inventory.server.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

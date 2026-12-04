@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/studio-static/assets/asset-studio.svg">
+  <title>Asset Studio | Quản trị</title>
+  <link rel="stylesheet" href="/studio-static/styles.css">
+  <link rel="stylesheet" href="/studio-static/portal.css">
+  <script type="module" src="/studio-static/admin-portal.mjs"></script>
+</head>
+<body class="portal portal-admin">
+  <a href="#main" class="skip-link">Đến nội dung chính</a>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Thanh điều hướng">
+      <a href="#overview" class="brand" aria-label="Asset Studio, tổng quan">
+        <span id="brand-icon" class="brand-mark"></span><span class="brand-text">Asset Studio<span>Quản trị AI</span></span>
+      </a>
+      <button id="sidebar-close" class="icon-button drawer-close" type="button" aria-label="Đóng thanh điều hướng" hidden></button>
+      <nav id="nav" aria-label="Điều hướng chính"></nav>
+      <div class="sidebar-foot"><span class="local-dot"></span><span class="nav-copy">Trung tâm vận hành</span></div>
+    </aside>
+    <button id="scrim" class="scrim" type="button" hidden tabindex="-1" aria-hidden="true"></button>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="nav-toggle" type="button" class="icon-button" aria-label="Mở thanh điều hướng" aria-controls="sidebar"></button>
+          <span class="breadcrumb-root">Quản trị</span><span class="slash" aria-hidden="true">/</span><span id="crumb">Tổng quan</span>
+        </div>
+        <div class="topbar-right">
+          <a class="connection portal-switch" href="/ui/">Cổng kiểm kê</a>
+          <button id="theme-toggle" type="button" class="icon-button" aria-label="Đổi giao diện sáng tối"></button>
+          <details class="account-menu">
+            <summary id="account-menu" class="account-summary" aria-label="Tài khoản"></summary>
+            <div class="account-options">
+              <strong id="account-name"></strong>
+              <a href="#account">Hồ sơ và mật khẩu</a>
+              <button id="logout" type="button">Đăng xuất</button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"><div id="page" aria-live="off"></div></main>
+      <footer class="footer"><span>Asset Studio</span><a href="#guide">Trợ giúp</a></footer>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-head"><div><h2 id="feedback-title">Gửi phản hồi nhận diện</h2><p id="feedback-image-name"></p></div>
+      <button type="button" class="icon-button" id="feedback-close" aria-label="Đóng phản hồi">×</button>
+    </div>
+    <img id="feedback-preview" class="feedback-preview" alt="" hidden>
+    <form id="feedback-form" class="form-grid">
+      <label>Loại phản hồi<select id="feedback-kind" required>
+        <option value="wrong_class">AI nhận sai loại</option>
+        <option value="false_positive">AI phát hiện nhầm</option>
+        <option value="missed_object">AI bỏ sót tài sản</option>
+        <option value="incorrect_count">AI đếm sai</option>
+        <option value="incorrect_box">Vùng nhận diện chưa đúng</option>
+        <option value="other">Phản hồi khác</option>
+      </select></label>
+      <label id="feedback-detection-field">Dự đoán<select id="feedback-detection"></select></label>
+      <label id="feedback-expected-field">Lớp đúng<select id="feedback-expected"></select></label>
+      <label>Ghi chú<textarea id="feedback-note" rows="3" maxlength="1500"></textarea></label>
+      <label class="portal-consent"><input type="checkbox" id="feedback-consent"> Tôi đồng ý chia sẻ ảnh này để quản trị viên kiểm duyệt và cải thiện AI.</label>
+      <button class="button primary" type="submit" id="feedback-submit">Gửi phản hồi</button>
+      <p id="feedback-message" role="status"></p>
+    </form>
+    <h3>Phản hồi đã gửi <span id="feedback-count" class="pill"></span></h3>
+    <ul id="feedback-list" class="feedback-list"></ul>
+  </dialog>
+  <noscript>Hãy bật JavaScript để sử dụng Asset Studio.</noscript>
+</body>
+</html>

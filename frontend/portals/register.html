@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/studio-static/assets/asset-studio.svg">
+  <title>Tạo tài khoản | Asset Studio</title>
+  <link rel="stylesheet" href="/studio-static/styles.css">
+  <link rel="stylesheet" href="/studio-static/portal.css">
+  <script type="module" src="/studio-static/public-portal.mjs"></script>
+</head>
+<body class="public-portal" data-public="register" data-registration="open">
+  <a href="#main" class="skip-link">Đến nội dung chính</a>
+  <header class="public-top">
+    <a class="public-brand" href="/"><span id="public-mark" class="brand-mark"></span> Asset Studio</a>
+      <div class="actions"><button id="public-theme" class="icon-button" type="button" aria-label="Đổi giao diện sáng tối"></button><a class="button" href="/login/">Đăng nhập</a></div>
+  </header>
+  <main id="main" class="public-main auth-layout">
+    <section class="auth-intro">
+      <h1>Tạo không gian kiểm kê</h1>
+      <p>Lưu kết quả và mở lại các báo cáo trong tài khoản của bạn.</p>
+      <img src="/studio-static/assets/sample.jpg" width="720" height="480" alt="Ảnh mẫu không gian làm việc">
+    </section>
+    <section class="auth-card panel registration-open" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">Đăng ký tài khoản người dùng</h2>
+      <p class="subtle">Sau khi đăng ký, bạn có thể dùng tài khoản này để nhận diện và kiểm kê tài sản.</p>
+      <form id="auth-form" class="form-grid" method="post">
+        <label>Tên hiển thị<input name="display_name" autocomplete="name" required maxlength="80"></label>
+        <label>Tên đăng nhập<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="64"
+          pattern="[A-Za-z0-9][A-Za-z0-9_.@+\-]{2,63}" aria-describedby="username-hint" required></label>
+        <small id="username-hint">Từ 3 đến 64 ký tự. Dùng chữ không dấu hoặc số, có thể thêm dấu chấm, gạch dưới, @, + và gạch ngang.</small>
+        <label>Mật khẩu<span class="password-field"><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="password-hint" required><button id="show-password" class="button" type="button" aria-pressed="false">Hiện</button></span></label>
+        <small id="password-hint">Từ 12 đến 128 ký tự.</small>
+        <label>Nhập lại mật khẩu<input name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required></label>
+        <button id="auth-submit" class="button primary" type="submit" disabled>Đăng ký</button>
+        <p id="auth-message" role="status"></p>
+      </form>
+      <div class="auth-alternate">
+        <p>Đã có tài khoản?</p>
+        <a href="/login/">Đăng nhập</a>
+      </div>
+    </section>
+    <section class="auth-card panel registration-closed" aria-labelledby="registration-closed-heading">
+      <h2 id="registration-closed-heading">Đăng ký đang đóng</h2>
+      <p>Hãy liên hệ quản trị viên để được cấp tài khoản kiểm kê.</p>
+      <div class="auth-alternate"><a class="button" href="/login/">Về trang đăng nhập</a></div>
+    </section>
+  </main>
+  <footer class="public-footer">Asset Studio <span>Nhận diện và kiểm kê tài sản</span></footer>
+</body>
+</html>
